@@ -432,7 +432,7 @@ input[type="number"],
   background: var(--paper);
   border: 1px solid #c8c0ad;
   box-shadow: var(--shadow);
-  font-size: var(--card-font-size, 5pt);
+  font-size: var(--card-font-size, 10pt);
   line-height: var(--card-line-height, 1.55);
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
@@ -500,7 +500,7 @@ input[type="number"],
   overflow: hidden;
   visibility: hidden;
   pointer-events: none;
-  font-size: var(--card-font-size, 5pt);
+  font-size: var(--card-font-size, 10pt);
   line-height: var(--card-line-height, 1.55);
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
