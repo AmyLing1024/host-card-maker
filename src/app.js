@@ -821,7 +821,7 @@ els.backgroundInput.addEventListener("change", (event) => {
   }
 });
 
-els.backgroundColor.addEventListener("input", () => {
+function activateColorBackground() {
   state.background = {
     ...state.background,
     mode: "color",
@@ -836,7 +836,11 @@ els.backgroundColor.addEventListener("input", () => {
     renderPrintPreview();
   }
   setStatus(`已设置纯色背景：${state.background.color.toUpperCase()}。`);
-});
+}
+
+els.backgroundColor.addEventListener("click", activateColorBackground);
+els.backgroundColor.addEventListener("input", activateColorBackground);
+els.backgroundColor.addEventListener("change", activateColorBackground);
 
 els.removeBackgroundButton.addEventListener("click", () => {
   state.background = { ...state.background, mode: "none", url: "", name: "" };
@@ -846,7 +850,7 @@ els.removeBackgroundButton.addEventListener("click", () => {
   if (!els.printPreviewModal.hidden) {
     renderPrintPreview();
   }
-  setStatus("已移除背面图片。");
+  setStatus("已移除背面背景。");
 });
 
 for (const input of [els.fontSize, els.lineHeight, els.marginMm]) {
