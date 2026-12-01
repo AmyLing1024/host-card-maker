@@ -11,7 +11,7 @@ const state = {
     blocks: [],
   },
   settings: {
-    fontSize: 24,
+    fontSize: 5,
     lineHeight: 1.55,
     marginMm: 10,
     paperSize: "A4",
