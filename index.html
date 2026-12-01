@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>手卡制作器</title>
-    <link rel="stylesheet" href="./src/styles.css?v=20261201-color-activation" />
+    <link rel="stylesheet" href="./src/styles.css?v=20261201-background-toggle" />
   </head>
   <body>
     <main class="app-shell">
@@ -85,6 +85,7 @@
         </section>
 
         <section class="panel-section">
+          <label><input id="background-enabled" type="checkbox" checked /> 打印背面背景</label>
           <div class="background-actions" aria-label="背面背景设置">
             <label class="file-button" for="background-file">
               <input id="background-file" type="file" accept="image/*" />
@@ -167,6 +168,6 @@
     <div class="measurement-card" id="measurement-card" aria-hidden="true"></div>
 
     <script src="./vendor/mammoth.browser.min.js"></script>
-    <script src="./src/app.js?v=20261201-color-activation"></script>
+    <script src="./src/app.js?v=20261201-background-toggle"></script>
   </body>
 </html>

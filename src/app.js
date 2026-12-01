@@ -21,7 +21,7 @@ const state = {
   },
   pages: [],
   background: {
-    mode: "none",
+    mode: "color",
     url: "",
     name: "",
     color: "#ff0000",
@@ -33,6 +33,7 @@ const els = {
   dropZone: document.querySelector("#drop-zone"),
   sampleButton: document.querySelector("#sample-button"),
   backgroundInput: document.querySelector("#background-file"),
+  backgroundEnabled: document.querySelector("#background-enabled"),
   backgroundColor: document.querySelector("#background-color"),
   backgroundColorSwatch: document.querySelector("#background-color-swatch"),
   backgroundPreview: document.querySelector("#background-preview"),
@@ -350,6 +351,7 @@ function renderPreview() {
 
 function renderBackgroundPreview() {
   const hasBackground = state.background.mode === "image" || state.background.mode === "color";
+  els.backgroundEnabled.checked = hasBackground;
   els.backgroundPreview.hidden = !hasBackground;
   els.backgroundColor.value = state.background.color;
   els.backgroundColorSwatch.style.setProperty("--selected-back-color", state.background.color);
@@ -841,6 +843,23 @@ function activateColorBackground() {
 els.backgroundColor.addEventListener("click", activateColorBackground);
 els.backgroundColor.addEventListener("input", activateColorBackground);
 els.backgroundColor.addEventListener("change", activateColorBackground);
+
+els.backgroundEnabled.addEventListener("change", () => {
+  if (els.backgroundEnabled.checked) {
+    if (state.background.url) {
+      state.background.mode = "image";
+    } else {
+      activateColorBackground();
+      return;
+    }
+  } else {
+    state.background.mode = "none";
+  }
+  renderBackgroundPreview();
+  renderPrintRoot();
+  if (!els.printPreviewModal.hidden) renderPrintPreview();
+  setStatus(els.backgroundEnabled.checked ? "已启用背面背景。" : "已关闭背面背景。");
+});
 
 els.removeBackgroundButton.addEventListener("click", () => {
   state.background = { ...state.background, mode: "none", url: "", name: "" };
